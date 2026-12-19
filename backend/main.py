@@ -212,5 +212,7 @@ def customers():
 @app.get("/kb", response_class=HTMLResponse)
 def kb_page():
     """Plain page of approved KB content - can be added to Bolna's knowledge base as a URL."""
-    body = "".join(f"<h2>{e['model']} ({e['os']}) - {e['topic']}</h2><p>{e['answer']}</p>" for e in KB)
+    order = sorted(KB, key=lambda e: (e["model"] == "all", e["model"], e["topic"]))
+    body = "".join(f"<h2>{'All Vijay Sales mobile phones' if e['model'] == 'all' else e['model'] + ' (' + e['os'] + ')'}: "
+                   f"{e['topic'].replace('_', ' ')}</h2><p>{e['answer']}</p>" for e in order)
     return f"<html><head><title>Vijay Sales CareCall Mobile KB</title></head><body><h1>Vijay Sales CareCall - Approved Mobile Knowledge</h1>{body}</body></html>"

@@ -290,5 +290,429 @@
    "bulging"
   ],
   "answer": "SAFETY: Stop using and charging the phone immediately. Unplug it, keep it away from flammable things, do not press, puncture or open it, and do not try to repair it. A priority service case must be created."
+ },
+ {
+  "model": "Samsung Galaxy S24",
+  "os": "Android 14 / One UI 6.1",
+  "topic": "overview",
+  "keywords": [
+   "specs",
+   "specification",
+   "feature",
+   "features",
+   "display",
+   "screen",
+   "size",
+   "camera",
+   "refresh",
+   "water",
+   "ip68",
+   "dust"
+  ],
+  "answer": "Galaxy S24: 6.2-inch FHD+ Dynamic AMOLED 2X display with up to 120Hz adaptive refresh, IP68 dust and water resistance, triple rear camera with 50MP main, 12MP ultra-wide and 10MP 3x telephoto, Galaxy AI features (Live Translate, Circle to Search, Note Assist) on supported software. Supports 25W wired, 15W wireless and reverse wireless sharing."
+ },
+ {
+  "model": "Apple iPhone 15",
+  "os": "iOS 17",
+  "topic": "overview",
+  "keywords": [
+   "specs",
+   "specification",
+   "feature",
+   "features",
+   "display",
+   "screen",
+   "size",
+   "camera",
+   "dynamic",
+   "island",
+   "water",
+   "ip68"
+  ],
+  "answer": "iPhone 15: 6.1-inch Super Retina XDR OLED display at 60Hz, Dynamic Island, IP68 water and dust resistance, 48MP main camera with 2x optical-quality zoom plus 12MP ultra-wide, USB-C port (USB 2 speed), MagSafe and Qi2 wireless charging, Emergency SOS via satellite in supported countries. It does not have an always-on display or ProMotion 120Hz; those are iPhone 15 Pro features."
+ },
+ {
+  "model": "Redmi Note 13 Pro 5G",
+  "os": "Android 13 / MIUI 14",
+  "topic": "overview",
+  "keywords": [
+   "specs",
+   "specification",
+   "feature",
+   "features",
+   "display",
+   "screen",
+   "camera",
+   "200mp",
+   "water",
+   "ip54"
+  ],
+  "answer": "Redmi Note 13 Pro 5G: 6.67-inch 1.5K AMOLED display with up to 120Hz refresh, 200MP main camera, IP54 splash and dust resistance (not for submerging in water), 67W turbo charging with the in-box charger, in-display fingerprint sensor."
+ },
+ {
+  "model": "OnePlus 12R",
+  "os": "Android 14 / OxygenOS 14",
+  "topic": "overview",
+  "keywords": [
+   "specs",
+   "specification",
+   "feature",
+   "features",
+   "display",
+   "screen",
+   "camera",
+   "water",
+   "ip64",
+   "supervooc"
+  ],
+  "answer": "OnePlus 12R: 6.78-inch AMOLED display with up to 120Hz adaptive refresh, IP64 splash and dust resistance (not for submerging), 50MP main camera, 100W SUPERVOOC charging in India with the in-box charger, alert slider for ring, vibrate and silent modes."
+ },
+ {
+  "model": "Samsung Galaxy S24",
+  "os": "Android 14 / One UI 6.1",
+  "topic": "display_settings",
+  "keywords": [
+   "color",
+   "colour",
+   "vivid",
+   "natural",
+   "screen",
+   "mode",
+   "brightness",
+   "dim",
+   "eye",
+   "comfort",
+   "refresh"
+  ],
+  "answer": "On Galaxy S24, screen colour is in Settings > Display > Screen mode: Vivid is more saturated, Natural is closer to real life. Eye comfort shield makes the screen warmer. Adaptive brightness learns from slider changes. Motion smoothness Adaptive gives up to 120Hz, Standard saves battery."
+ },
+ {
+  "model": "Apple iPhone 15",
+  "os": "iOS 17",
+  "topic": "display_settings",
+  "keywords": [
+   "color",
+   "colour",
+   "true",
+   "tone",
+   "night",
+   "shift",
+   "brightness",
+   "dim",
+   "auto",
+   "warm"
+  ],
+  "answer": "On iPhone 15, True Tone (Settings > Display & Brightness) adjusts colours to the room light, so white can look slightly warm. Night Shift makes the screen warmer at night. Auto-Brightness is in Settings > Accessibility > Display & Text Size. Brightness slider is in Control Centre."
+ },
+ {
+  "model": "Redmi Note 13 Pro 5G",
+  "os": "Android 13 / MIUI 14",
+  "topic": "display_settings",
+  "keywords": [
+   "color",
+   "colour",
+   "scheme",
+   "vivid",
+   "saturated",
+   "reading",
+   "mode",
+   "brightness",
+   "dim",
+   "warm"
+  ],
+  "answer": "On Redmi Note 13 Pro 5G, Settings > Display > Colour scheme lets the customer choose Vivid, Saturated or Original colour. Reading mode makes the screen warmer. Adaptive brightness can be switched in Settings > Display > Brightness level."
+ },
+ {
+  "model": "OnePlus 12R",
+  "os": "Android 14 / OxygenOS 14",
+  "topic": "display_settings",
+  "keywords": [
+   "color",
+   "colour",
+   "vivid",
+   "natural",
+   "screen",
+   "mode",
+   "brightness",
+   "dim",
+   "eye",
+   "comfort",
+   "warm"
+  ],
+  "answer": "On OnePlus 12R, Settings > Display & brightness > Screen colour mode offers Vivid, Natural and Pro. Eye comfort makes the screen warmer. Auto brightness learns from slider changes."
+ },
+ {
+  "model": "Samsung Galaxy S24",
+  "os": "Android 14 / One UI 6.1",
+  "topic": "camera",
+  "keywords": [
+   "camera",
+   "photo",
+   "blurry",
+   "focus",
+   "night",
+   "portrait",
+   "zoom",
+   "video"
+  ],
+  "answer": "On Galaxy S24, remove the lens protector film, wipe the lens with a soft cloth, use Night mode in low light, and use the 3x option for zoom. Blurry close-ups usually mean the subject is too close; step back slightly."
+ },
+ {
+  "model": "Apple iPhone 15",
+  "os": "iOS 17",
+  "topic": "camera",
+  "keywords": [
+   "camera",
+   "photo",
+   "blurry",
+   "focus",
+   "night",
+   "portrait",
+   "zoom",
+   "video"
+  ],
+  "answer": "On iPhone 15, Night mode turns on automatically in low light, Portrait photos can be captured from Photo mode with depth, and 2x uses the 48MP sensor. Wipe the lens and remove any protective film."
+ },
+ {
+  "model": "Samsung Galaxy S24",
+  "os": "Android 14 / One UI 6.1",
+  "topic": "updates",
+  "keywords": [
+   "update",
+   "software",
+   "security",
+   "patch",
+   "version",
+   "new"
+  ],
+  "answer": "On Galaxy S24, check for updates at Settings > Software update > Download and install. Samsung announced up to 7 years of OS and security updates for the Galaxy S24 series."
+ },
+ {
+  "model": "Apple iPhone 15",
+  "os": "iOS 17",
+  "topic": "updates",
+  "keywords": [
+   "update",
+   "software",
+   "ios",
+   "version",
+   "new"
+  ],
+  "answer": "On iPhone 15, check for updates at Settings > General > Software Update. Keep the phone charged above 50% or on charger while updating."
+ },
+ {
+  "model": "Redmi Note 13 Pro 5G",
+  "os": "Android 13 / MIUI 14",
+  "topic": "updates",
+  "keywords": [
+   "update",
+   "software",
+   "miui",
+   "hyperos",
+   "version",
+   "new"
+  ],
+  "answer": "On Redmi Note 13 Pro 5G, check for updates at Settings > About phone > MIUI version. Updates may arrive in stages, so not everyone receives them on the same day."
+ },
+ {
+  "model": "OnePlus 12R",
+  "os": "Android 14 / OxygenOS 14",
+  "topic": "updates",
+  "keywords": [
+   "update",
+   "software",
+   "oxygenos",
+   "version",
+   "new"
+  ],
+  "answer": "On OnePlus 12R, check for updates at Settings > About device > Up to date / Software update. Updates roll out in stages."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "storage",
+  "keywords": [
+   "storage",
+   "memory",
+   "space",
+   "gb",
+   "less",
+   "full",
+   "shows",
+   "128",
+   "256"
+  ],
+  "answer": "Usable storage is always less than the number on the box because the operating system and pre-installed apps use part of it, and phones count storage in a slightly different way from the box. For example a 128GB phone usually shows around 105 to 115GB free when new. This is normal and the same for every brand."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "mild_heat",
+  "keywords": [
+   "warm",
+   "hot",
+   "heating",
+   "heat",
+   "gaming",
+   "charging",
+   "camera"
+  ],
+  "answer": "A new phone can feel warm while charging, fast charging, gaming, using the camera or GPS for long, or during the first days of setup and app updates. Warm to touch is normal. Remove thick cases while charging. Only if it becomes too hot to hold, shows a temperature warning, or there is smell or swelling, treat it as a safety concern."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "charger_heat",
+  "keywords": [
+   "charger",
+   "adapter",
+   "warm",
+   "hot",
+   "plug"
+  ],
+  "answer": "A charger and cable feel warm during fast charging; that is normal. Use the original charger. If the charger becomes too hot to touch, smells, sparks or the plug looks melted, stop using it and raise a service case."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "water",
+  "keywords": [
+   "water",
+   "wet",
+   "rain",
+   "splash",
+   "swim",
+   "ip68",
+   "ip54",
+   "ip64",
+   "pool",
+   "sea"
+  ],
+  "answer": "Water resistance (IP rating) protects against accidental splashes or rain; it is not meant for swimming, sea water, hot water or showers, and it can reduce over time. Liquid damage is usually not covered by standard brand warranty. If the phone got wet, switch it off, wipe it, do not charge it until fully dry, and do not use a hair dryer."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "signal",
+  "keywords": [
+   "signal",
+   "network",
+   "bars",
+   "weak",
+   "call",
+   "drop",
+   "5g",
+   "indoor"
+  ],
+  "answer": "Signal bars depend on the operator and location; indoors and in basements the signal is weaker for every phone. 5G needs a 5G plan, a 5G SIM area and 5G network mode enabled. If calls drop everywhere while other phones on the same operator work fine, raise a service case."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "notifications",
+  "keywords": [
+   "notification",
+   "late",
+   "delayed",
+   "whatsapp",
+   "message",
+   "background",
+   "app",
+   "closing"
+  ],
+  "answer": "Late notifications usually come from battery optimisation closing apps in the background. Allow the app to run in the background in the battery settings for that app, and keep notifications enabled. This is a setting, not a defect."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "fingerprint_face",
+  "keywords": [
+   "fingerprint",
+   "face",
+   "unlock",
+   "not",
+   "working",
+   "sensor",
+   "screen",
+   "protector"
+  ],
+  "answer": "Fingerprint unlock works best when the finger is registered from several angles. Re-register the fingerprint, and add the same finger twice if needed. Some screen protectors block in-display sensors; use one marked as compatible. Face unlock works less well in very dark light."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "sound_call",
+  "keywords": [
+   "sound",
+   "speaker",
+   "volume",
+   "low",
+   "call",
+   "voice",
+   "mic",
+   "echo"
+  ],
+  "answer": "Low call volume is often caused by a dusty speaker grille, a case or film covering the earpiece or mic, or volume set low during the call. Try speaker mode and a call with another person. If voice is unclear on all calls, raise a service case."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "warranty",
+  "keywords": [
+   "warranty",
+   "guarantee",
+   "repair",
+   "cover",
+   "claim",
+   "invoice",
+   "bill",
+   "period"
+  ],
+  "answer": "Brand warranty usually covers manufacturing defects for one year from the invoice date. Physical damage, liquid damage and unauthorised repair are usually not covered. Keep the Vijay Sales invoice. The exact warranty for the customer's purchase comes from get_customer_context."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "box_contents",
+  "keywords": [
+   "box",
+   "charger",
+   "missing",
+   "cable",
+   "accessory",
+   "earphones",
+   "contents"
+  ],
+  "answer": "Box contents differ by brand: iPhone 15 ships with a USB-C cable but no power adapter; Galaxy S24 ships with a USB-C cable but no charger in many markets; Redmi Note 13 Pro 5G and OnePlus 12R include a charger in India. If something listed on the box itself is missing, raise a service case quickly."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "screen_protector",
+  "keywords": [
+   "screen",
+   "guard",
+   "protector",
+   "tempered",
+   "glass",
+   "bubble",
+   "scratch"
+  ],
+  "answer": "A good tempered glass protects from scratches. Bubbles at the edges are from the protector, not the display. Factory protective film on new phones is meant for transport and can be peeled off."
+ },
+ {
+  "model": "all",
+  "os": "all",
+  "topic": "slow_phone",
+  "keywords": [
+   "slow",
+   "lag",
+   "hang",
+   "performance",
+   "new",
+   "phone",
+   "apps"
+  ],
+  "answer": "A new phone can feel slower in the first days while it restores data, indexes photos and updates apps. Restart once after setup, keep software updated and keep at least 10% storage free. It usually feels smooth after that."
  }
 ]
