@@ -275,7 +275,11 @@ def place_call(phone: str, user_data: dict, note: str):
     try:
         res = bolna("POST", "/call", {"agent_id": BOLNA_AGENT_ID, "recipient_phone_number": "+91" + d, "user_data": user_data})
     except urllib.error.HTTPError as e:
-        raise HTTPException(502, f"Bolna refused the call: {e.read().decode()[:300]}")
+        body = e.read().decode()[:300]
+        if "verified phone numbers" in body:
+            raise HTTPException(400, "This demo can only call numbers verified in the Bolna account (trial limit). "
+                                     "Verify this number in Bolna's dashboard, or use an already verified number.")
+        raise HTTPException(502, f"Bolna refused the call: {body}")
     cid = res.get("execution_id") or res.get("id")
     if not cid: raise HTTPException(502, f"Unexpected Bolna response: {res}")
     RECENT.append((t, d))
