@@ -33,3 +33,23 @@ pre { white-space: pre-wrap; max-width: 420px; font-size: 12px; }
   .brand { margin-bottom: 10px; } nav { display: flex; overflow-x: auto; gap: 4px; } nav button { white-space: nowrap; width: auto; } .foot { display: none; }
   main { padding: 16px; }
 }
+
+.callbar { display: flex; gap: 10px; flex-wrap: wrap; }
+.callbar input { flex: 1; min-width: 220px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
+.callbar button { background: var(--blue2); color: #fff; border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 600; cursor: pointer; }
+.callbar button:disabled { opacity: .5; cursor: default; }
+.err { color: #991b1b; background: #fee2e2; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.live { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 12px; }
+@media (max-width: 900px) { .live { grid-template-columns: 1fr; } }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.panel h3 { margin: 0 0 6px; } .panel h4 { margin: 14px 0 8px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.panelhead { display: flex; align-items: center; gap: 10px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.timeline li { display: flex; gap: 10px; font-size: 14px; } .timeline small { display: block; color: var(--muted); font-size: 11px; }
+.chat { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; }
+.bubble { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+.bubble small { display: block; font-size: 10px; font-weight: 700; opacity: .7; margin-bottom: 2px; }
+.bubble.agent { background: #eef3fb; align-self: flex-start; } .bubble.user { background: var(--blue2); color: #fff; align-self: flex-end; }
+.tx-raw { white-space: pre-wrap; font-size: 13px; }

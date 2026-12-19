@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
 type Row = Record<string, any>
-type Tab = 'Overview' | 'Calls' | 'Service Cases' | 'Customers'
-const TABS: Tab[] = ['Overview', 'Calls', 'Service Cases', 'Customers']
+type Tab = 'Overview' | 'Live Call' | 'Calls' | 'Service Cases' | 'Customers'
+const TABS: Tab[] = ['Overview', 'Live Call', 'Calls', 'Service Cases', 'Customers']
 
 function useApi<T>(path: string, every = 5000) {
   const [data, setData] = useState<T | null>(null)
@@ -76,9 +76,66 @@ function Customers() {
   </>
 }
 
+const ICON: Record<string, string> = { status: '📞', verify: '🔐', knowledge: '📘', case: '🛠️' }
+const ENDED = ['completed', 'call-disconnected', 'failed', 'no-answer', 'busy', 'canceled', 'error']
+
+function Transcript({ text }: { text: string }) {
+  const turns = text.split('\n').map(l => l.match(/^\s*(assistant|user|agent|bot|customer)\s*:\s*(.*)$/i)).filter(Boolean) as RegExpMatchArray[]
+  if (!turns.length) return <pre className="tx-raw">{text}</pre>
+  return <div className="chat">{turns.map((m, i) => {
+    const me = /assistant|agent|bot/i.test(m[1])
+    return <div key={i} className={`bubble ${me ? 'agent' : 'user'}`}><small>{me ? 'Asha (AI agent)' : 'Customer'}</small>{m[2]}</div>
+  })}</div>
+}
+
+function LiveCall() {
+  const [phone, setPhone] = useState('')
+  const [callId, setCallId] = useState<string | null>(null)
+  const [live, setLive] = useState<Row | null>(null)
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (!callId) return
+    let on = true
+    const tick = () => fetch(`/api/calls/${callId}/live`).then(r => r.json()).then(d => on && setLive(d)).catch(() => {})
+    tick(); const t = setInterval(tick, 2000)
+    return () => { on = false; clearInterval(t) }
+  }, [callId])
+  const start = async () => {
+    setBusy(true); setMsg(''); setLive(null)
+    const r = await fetch('/api/calls/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone }) })
+    const d = await r.json(); setBusy(false)
+    if (r.ok) setCallId(d.call_id); else setMsg(d.detail ?? 'Could not start the call')
+  }
+  const ended = live && ENDED.includes(live.status)
+  return <>
+    <div className="callbar">
+      <input value={phone} onChange={e => setPhone(e.target.value)} placeholder="Customer mobile number (10 digits)" inputMode="tel" />
+      <button onClick={start} disabled={busy || (!!live && !ended)}>{busy ? 'Calling…' : '📞 Call customer'}</button>
+    </div>
+    <p className="note">Places a real call through Bolna with the CareCall agent (uses Bolna balance). Live panel refreshes every 2s.</p>
+    {msg && <p className="err">{msg}</p>}
+    {live && <div className="live">
+      <section className="panel">
+        <div className="panelhead"><h3>Call {live.caller}</h3><Pill v={live.status} />{!ended && <span className="dot" />}</div>
+        <p className="note">{live.model ? `${live.model} · ` : ''}{live.outcome ? `Outcome: ${label(live.outcome)}` : 'In progress'}</p>
+        <h4>Live agent activity</h4>
+        <ol className="timeline">{live.events.map((e: Row, i: number) =>
+          <li key={i}><span>{ICON[e.kind] ?? '•'}</span><div><b>{e.text}</b><small>{fmt(e.ts)}</small></div></li>)}</ol>
+      </section>
+      <section className="panel">
+        <h3>Transcript</h3>
+        {live.transcript ? <Transcript text={live.transcript} />
+          : <p className="note">{ended ? 'Waiting for Bolna to send the transcript…' : 'Bolna sends the full conversation text when the call ends. Agent activity on the left updates live during the call.'}</p>}
+        {live.recording_url && <p><a href={live.recording_url} target="_blank">▶ Call recording</a></p>}
+      </section>
+    </div>}
+  </>
+}
+
 export default function App() {
   const [tab, setTab] = useState<Tab>('Overview')
-  const View = { Overview, Calls, 'Service Cases': Cases, Customers }[tab]
+  const View = { Overview, 'Live Call': LiveCall, Calls, 'Service Cases': Cases, Customers }[tab]
   return (
     <div className="app">
       <aside>

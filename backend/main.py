@@ -1,5 +1,5 @@
 """Vijay Sales CareCall - minimal backend for Bolna tools, webhooks and the dashboard."""
-import json, os, re, sqlite3, uuid
+import json, os, re, sqlite3, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,6 +16,9 @@ TOOL_TOKEN = os.getenv("TOOL_TOKEN", "")
 WEBHOOK_TOKEN = os.getenv("WEBHOOK_TOKEN", "")
 KB = json.loads((HERE / "knowledge.json").read_text())
 SAFETY = {"swollen_battery", "smoke_or_burning", "severe_overheating"}
+BOLNA_API_KEY = os.getenv("BOLNA_API_KEY", "")
+BOLNA_AGENT_ID = os.getenv("BOLNA_AGENT_ID", "")
+ACTIVE = {}  # the call placed from the dashboard: {"id", "phone", "at"}
 
 app = FastAPI(title="Vijay Sales CareCall")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -41,6 +44,7 @@ CREATE TABLE IF NOT EXISTS cases(case_id TEXT PRIMARY KEY, phone TEXT, order_ref
   category TEXT, problem TEXT, severity TEXT, status TEXT, created_at TEXT, source TEXT);
 CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, source TEXT, caller TEXT, started_at TEXT, status TEXT,
   duration REAL, model TEXT, category TEXT, outcome TEXT, transcript TEXT, recording_url TEXT, raw TEXT);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, call_id TEXT, ts TEXT, kind TEXT, text TEXT);
 """
 
 def seed(c):
@@ -75,12 +79,31 @@ def check_tool(auth):
     if TOOL_TOKEN and (auth or "").removeprefix("Bearer ").strip() != TOOL_TOKEN:
         raise HTTPException(401, "bad tool token")
 
+def live_call_id(c):
+    """Call a mid-call tool event belongs to: the dashboard-placed call, else the latest in-progress Bolna call."""
+    if ACTIVE and datetime.now(timezone.utc) - ACTIVE["at"] < timedelta(minutes=45): return ACTIVE["id"]
+    r = c.execute("SELECT id FROM calls WHERE source='bolna' AND status IN ('queued','ringing','in-progress','initiated') "
+                  "ORDER BY started_at DESC LIMIT 1").fetchone()
+    return r["id"] if r else None
+
+def log(c, kind, text, call_id=None):
+    if (cid := call_id or live_call_id(c)):
+        c.execute("INSERT INTO events(call_id,ts,kind,text) VALUES(?,?,?,?)", (cid, now(), kind, text))
+
 def verified_purchase(c, phone, order_ref_last4):
     """Caller is verified only if registered phone AND last 4 chars of an order ref match."""
     d, ref = digits(phone), (order_ref_last4 or "").strip().upper()[-4:]
-    if not d or len(ref) < 4: return None
-    return c.execute("SELECT p.*, cu.name FROM purchases p JOIN customers cu ON cu.phone=p.phone "
-                     "WHERE p.phone=? AND substr(p.order_ref,-4)=? ", (d, ref)).fetchone()
+    if len(ref) < 4: return None
+    rows = c.execute("SELECT p.*, cu.name FROM purchases p JOIN customers cu ON cu.phone=p.phone "
+                     "WHERE substr(p.order_ref,-4)=?", (ref,)).fetchall()
+    # On outbound calls Bolna's caller ID is the agent's own number, so also accept the number this call is connected to.
+    live = ACTIVE.get("phone") or (c.execute("SELECT caller FROM calls WHERE source='bolna' AND status='in-progress' "
+                                             "ORDER BY started_at DESC LIMIT 1").fetchone() or [None])[0]
+    for cand in filter(None, (d, digits(live))):
+        if (r := next((r for r in rows if r["phone"] == cand), None)): return r
+    # Speech-to-text often mishears one digit: allow a single wrong digit when the order last-4 matches exactly.
+    near = [r for r in rows if len(d) == 10 and sum(a != b for a, b in zip(r["phone"], d)) == 1]
+    return near[0] if len(near) == 1 else None
 
 
 # ---------- Bolna tools ----------
@@ -93,6 +116,7 @@ def get_customer_context(b: CtxIn, authorization: str | None = Header(None)):
     check_tool(authorization)
     with db() as c:
         r = verified_purchase(c, b.phone, b.order_ref_last4)
+        log(c, "verify", f"Verification {'passed' if r else 'failed'}" + (f": {r['name']}, {r['model']}" if r else ""))
         if not r:
             known = c.execute("SELECT 1 FROM customers WHERE phone=?", (digits(b.phone),)).fetchone()
             return {"verified": False, "message": "Could not verify. Ask for the registered mobile number and last 4 characters of the order reference." if known
@@ -115,6 +139,9 @@ def search_mobile_knowledge(b: KbIn, authorization: str | None = Header(None)):
         score = len(words & set(e["keywords"]))
         if score: hits.append((score, e))
     hits.sort(key=lambda x: -x[0])
+    with db() as c:
+        log(c, "knowledge", f'Searched "{b.query}" for {b.model or "any model"}: '
+            + (", ".join(e["topic"].replace("_", " ") for _, e in hits[:2]) or "no approved answer"))
     if not hits:
         return {"found": False, "message": "No approved answer for this model/question. Say you cannot confirm and offer a service case."}
     return {"found": True, "results": [{"model": e["model"], "os": e["os"], "topic": e["topic"], "answer": e["answer"]} for _, e in hits[:2]]}
@@ -132,11 +159,13 @@ def create_service_case(b: CaseIn, authorization: str | None = Header(None)):
     with db() as c:
         r = verified_purchase(c, b.phone, b.order_ref_last4)
         if not r:
+            log(c, "case", "Case NOT created: caller not verified")
             return {"success": False, "message": "Caller not verified; case NOT created. Do not tell the caller a case exists."}
         sev = "critical" if b.issue_category in SAFETY else b.severity
         cid = "VS-CASE-" + uuid.uuid4().hex[:6].upper()
         c.execute("INSERT INTO cases VALUES(?,?,?,?,?,?,?,?,?, 'bolna')",
                   (cid, r["phone"], r["order_ref"], r["model"], b.issue_category, b.problem, sev, "open", now()))
+        log(c, "case", f"Case {cid} created ({sev}): {b.problem}")
     return {"success": True, "case_id": cid, "status": "open", "severity": sev,
             "note": "This is a service request, not a technician appointment. The service team will contact the customer."}
 
@@ -158,17 +187,21 @@ async def bolna_webhook(req: Request, token: str = Query("")):
     def walk(d):
         for k, v in (d.items() if isinstance(d, dict) else []):
             if isinstance(v, dict) and k not in ("phone_model", "issue_category", "call_outcome"): walk(v)
-            else: flat[k] = v.get("value") if isinstance(v, dict) else v
+            else: flat[k] = (v.get("value") or v.get("objective") or v.get("subjective")) if isinstance(v, dict) else v
     walk(ext); ext = flat
-    caller = tel.get("from_number") or p.get("user_number") or (p.get("context_details") or {}).get("recipient_phone_number")
+    # outbound (dashboard or Bolna test call): the customer is the number dialled; inbound: the caller
+    caller = (tel.get("to_number") if tel.get("call_type") == "outbound" else tel.get("from_number")) \
+        or p.get("user_number") or (p.get("context_details") or {}).get("recipient_phone_number")
     outcome = ext.get("call_outcome")
     with db() as c:
+        prev = c.execute("SELECT status FROM calls WHERE id=?", (cid,)).fetchone()
+        if not prev or prev["status"] != p.get("status"): log(c, "status", f"Call {p.get('status')}", cid)
         if not outcome and p.get("status") == "completed":
             recent = c.execute("SELECT 1 FROM cases WHERE phone=? AND created_at>=?",
                                (digits(caller), (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat())).fetchone()
             outcome = "escalated" if recent else "completed"
         c.execute("""INSERT INTO calls VALUES(?, 'bolna', ?,?,?,?,?,?,?,?,?,?)
-            ON CONFLICT(id) DO UPDATE SET status=excluded.status, duration=coalesce(excluded.duration,duration),
+            ON CONFLICT(id) DO UPDATE SET status=excluded.status, caller=coalesce(excluded.caller,caller), duration=coalesce(excluded.duration,duration),
             model=coalesce(excluded.model,model), category=coalesce(excluded.category,category),
             outcome=coalesce(excluded.outcome,outcome), transcript=coalesce(excluded.transcript,transcript),
             recording_url=coalesce(excluded.recording_url,recording_url), raw=excluded.raw""",
@@ -216,3 +249,55 @@ def kb_page():
     body = "".join(f"<h2>{'All Vijay Sales mobile phones' if e['model'] == 'all' else e['model'] + ' (' + e['os'] + ')'}: "
                    f"{e['topic'].replace('_', ' ')}</h2><p>{e['answer']}</p>" for e in order)
     return f"<html><head><title>Vijay Sales CareCall Mobile KB</title></head><body><h1>Vijay Sales CareCall - Approved Mobile Knowledge</h1>{body}</body></html>"
+
+
+# ---------- dashboard-placed calls + live view ----------
+def bolna(method, path, body=None):
+    req = urllib.request.Request("https://api.bolna.ai" + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": f"Bearer {BOLNA_API_KEY}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read() or b"{}")
+
+class StartIn(BaseModel):
+    phone: str
+
+@app.post("/calls/start")
+def start_call(b: StartIn):
+    """Ask Bolna to ring this number with the CareCall agent (a real call that uses Bolna balance)."""
+    if not (BOLNA_API_KEY and BOLNA_AGENT_ID):
+        raise HTTPException(400, "Set BOLNA_API_KEY and BOLNA_AGENT_ID in .env and restart the backend.")
+    d = digits(b.phone)
+    if len(d) != 10: raise HTTPException(400, "Enter a 10-digit Indian mobile number.")
+    try:
+        res = bolna("POST", "/call", {"agent_id": BOLNA_AGENT_ID, "recipient_phone_number": "+91" + d})
+    except urllib.error.HTTPError as e:
+        raise HTTPException(502, f"Bolna refused the call: {e.read().decode()[:300]}")
+    cid = res.get("execution_id") or res.get("id")
+    if not cid: raise HTTPException(502, f"Unexpected Bolna response: {res}")
+    ACTIVE.update(id=cid, phone=d, at=datetime.now(timezone.utc))
+    with db() as c:
+        c.execute("INSERT OR IGNORE INTO calls(id,source,caller,started_at,status) VALUES(?, 'bolna', ?, ?, 'queued')", (cid, d, now()))
+        log(c, "status", "Call placed from dashboard, ringing the customer", cid)
+    return {"call_id": cid}
+
+@app.get("/calls/{cid}/live")
+def live(cid: str):
+    with db() as c:
+        call = c.execute("SELECT id,caller,started_at,status,duration,model,category,outcome,transcript,recording_url FROM calls WHERE id=?", (cid,)).fetchone()
+        if not call: raise HTTPException(404)
+        call = dict(call)
+        # Bolna finalises the transcript at call end; pull it (and status) from the execution if the webhook hasn't yet.
+        if BOLNA_API_KEY and not call["transcript"]:
+            try:
+                ex = bolna("GET", f"/executions/{cid}")
+                st, tr = ex.get("status"), ex.get("transcript")
+                if st and st != call["status"]: log(c, "status", f"Call {st}", cid)
+                c.execute("UPDATE calls SET status=coalesce(?,status), transcript=coalesce(?,transcript) WHERE id=?", (st, tr, cid))
+                call.update(status=st or call["status"], transcript=tr or call["transcript"])
+            except Exception:
+                pass
+        if call["status"] in ("completed", "call-disconnected", "failed", "no-answer", "busy", "canceled", "error") and ACTIVE.get("id") == cid:
+            ACTIVE.clear()
+        events = [dict(r) for r in c.execute("SELECT ts,kind,text FROM events WHERE call_id=? ORDER BY id", (cid,))]
+    return dict(call, caller=mask(call["caller"]), events=events)
