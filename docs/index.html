@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CareCall · We call you back about your new phone</title>
+<style>
+  :root { --b: #0b3f94; --b2: #1667d9; --r: #df1f2d; --soft: #eef3fb; --mut: #5f6f87; --ink: #15213a; --line: #e2e8f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .logo { font-weight: 800; font-size: 20px; color: var(--b); } .logo span { color: var(--r); }
+  nav a { color: var(--b); font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn { display: inline-block; background: var(--r); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  section { padding: 60px 0; }
+  .alt { background: var(--soft); }
+  h2 { font-size: 32px; color: var(--b); margin: 0 0 10px; text-align: center; line-height: 1.2; }
+  .sub { text-align: center; color: var(--mut); margin: 0 auto 38px; max-width: 620px; font-size: 17px; }
+
+  /* avatars: one drawn person, recoloured with CSS variables */
+  .av { width: 64px; height: 64px; flex: none; display: block; }
+  .p1 { --bgc: #ffe3e6; --skin: #e0ac84; --hair: #2b1b14; --shirt: #df1f2d; }
+  .p2 { --bgc: #dff3e8; --skin: #c68863; --hair: #3a2a20; --shirt: #2e8b62; }
+  .p3 { --bgc: #fff1d6; --skin: #f0c39e; --hair: #6b4226; --shirt: #e0902a; }
+  .p4 { --bgc: #e5e9ff; --skin: #b07a55; --hair: #1d1d1d; --shirt: #5a5fd6; }
+  .pa { --bgc: #dbe8fd; --skin: #d9a07a; --hair: #241713; --shirt: #0b3f94; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 30px; align-items: center; padding: 34px 0 70px; }
+  .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 18px; color: var(--b); letter-spacing: -.01em; }
+  .hero p { font-size: 18.5px; color: var(--mut); margin: 0 0 28px; }
+  .stage { position: relative; height: 440px; }
+  .blob { position: absolute; inset: 30px 20px; border-radius: 48% 52% 45% 55%; background: radial-gradient(circle at 40% 35%, #dbe8fd, #eef3fb 70%); }
+  .phone { position: absolute; left: calc(50% - 82px); top: 84px; width: 164px; height: 290px; border-radius: 30px; background: #fff; border: 6px solid #17233a; box-shadow: 0 22px 50px rgba(11,63,148,.25); display: flex; flex-direction: column; align-items: center; padding-top: 34px; z-index: 2; }
+  .phone::before { content: ""; position: absolute; top: 9px; width: 46px; height: 6px; border-radius: 4px; background: #17233a; }
+  .phone .ring { position: relative; }
+  .phone .ring::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid var(--b2); animation: pulse 1.6s infinite; }
+  .phone .av { width: 78px; height: 78px; }
+  .phone b { margin-top: 14px; color: var(--b); font-size: 17px; } .phone small { color: var(--mut); font-size: 12.5px; }
+  .callbtns { margin-top: auto; margin-bottom: 22px; display: flex; gap: 26px; }
+  .callbtns i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; color: #fff; font-size: 18px; }
+  @keyframes pulse { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+  .who { position: absolute; display: flex; align-items: flex-start; gap: 8px; z-index: 3; }
+  .who .av { width: 56px; height: 56px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.12)); }
+  .say { background: #fff; border-radius: 14px; padding: 8px 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 8px 22px rgba(11,63,148,.14); max-width: 170px; line-height: 1.35; }
+  .w1 { left: 0; top: 14px; } .w1 .say { border-top-left-radius: 4px; }
+  .w2 { right: 0; top: 40px; flex-direction: row-reverse; } .w2 .say { border-top-right-radius: 4px; }
+  .w3 { left: 6px; bottom: 0; } .w3 .say { border-top-left-radius: 4px; }
+  .w4 { right: 4px; bottom: 14px; flex-direction: row-reverse; } .w4 .say { border-top-right-radius: 4px; }
+  .float { animation: bob 4s ease-in-out infinite; } .w2.float, .w4.float { animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
+
+  /* flow */
+  .flow { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; align-items: center; }
+  .panel { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 28px rgba(11,63,148,.09); text-align: center; height: 100%; }
+  .panel b { display: block; font-size: 18px; margin: 14px 0 4px; } .panel p { margin: 0; color: var(--mut); font-size: 15px; }
+  .pic { height: 150px; border-radius: 14px; background: var(--soft); position: relative; display: grid; place-items: center; overflow: hidden; }
+  .browser { width: 78%; background: #fff; border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.08); overflow: hidden; }
+  .browser .bar { height: 16px; background: #dfe6f2; display: flex; gap: 4px; align-items: center; padding-left: 7px; }
+  .browser .bar i { width: 6px; height: 6px; border-radius: 50%; background: #aab6ca; }
+  .browser .body { padding: 10px; display: grid; gap: 6px; text-align: left; }
+  .field { height: 14px; border: 1px solid var(--line); border-radius: 5px; font-size: 8.5px; color: var(--mut); padding: 0 5px; line-height: 13px; }
+  .field.big { height: 28px; color: var(--ink); }
+  .send { height: 16px; border-radius: 5px; background: var(--r); color: #fff; font-size: 8.5px; font-weight: 700; text-align: center; line-height: 16px; }
+  .duo { display: flex; align-items: center; gap: 10px; }
+  .duo .av { width: 60px; height: 60px; }
+  .waves { color: var(--b2); font-size: 22px; letter-spacing: -2px; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .tag { position: absolute; top: 12px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; color: var(--b); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+  .happy { position: relative; } .happy .av { width: 84px; height: 84px; }
+  .check { position: absolute; right: -6px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; background: #2e8b62; color: #fff; display: grid; place-items: center; font-weight: 800; border: 3px solid #fff; }
+  .arrow { text-align: center; color: var(--b2); }
+  .arrow svg { width: 44px; height: 20px; }
+  .num { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--b); color: #fff; font-size: 13px; font-weight: 700; line-height: 26px; margin-top: 14px; }
+  .num + b { margin-top: 6px; }
+
+  /* doubts */
+  .doubts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .doubt { display: flex; gap: 14px; align-items: flex-start; }
+  .doubt .av { width: 58px; height: 58px; }
+  .doubt-body { flex: 1; }
+  .bubble { background: var(--soft); border-radius: 4px 16px 16px 16px; padding: 12px 15px; font-weight: 600; font-size: 16px; }
+  .reply { margin: 8px 0 0 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px 4px 16px 16px; padding: 10px 14px; color: #33425c; font-size: 14.5px; display: flex; gap: 8px; }
+  .reply .av { width: 26px; height: 26px; }
+
+  /* compare */
+  .compare { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: stretch; }
+  .box { background: #fff; border-radius: 18px; padding: 26px; }
+  .box h3 { margin: 0 0 10px; font-size: 20px; } .box ul { margin: 0; padding-left: 20px; color: #33425c; } .box li { margin-bottom: 6px; }
+  .box.main { border: 2px solid var(--b2); } .box.main h3 { color: var(--b); }
+  .box small { display: inline-block; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); }
+  .box.main small { color: var(--b2); }
+  .meter { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; background: #f3d3d6; }
+  .meter span { background: var(--b2); }
+  .box-head { display: flex; justify-content: space-between; align-items: center; }
+  .box-head .icon { font-size: 30px; }
+
+  /* promise */
+  .promise { text-align: center; }
+  .crowd { display: flex; justify-content: center; margin-bottom: 18px; }
+  .crowd .av { width: 58px; height: 58px; margin: 0 -7px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.12)); }
+  .crowd .av.pa { width: 72px; height: 72px; margin-top: -7px; z-index: 2; }
+  .promise blockquote { font-size: 26px; font-weight: 700; color: var(--b); margin: 0 auto 10px; max-width: 700px; line-height: 1.35; }
+  .promise p { color: var(--mut); margin: 0; }
+  footer { text-align: center; color: var(--mut); font-size: 13px; padding: 30px 0 40px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .hero, .doubts, .compare { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    .flow { grid-template-columns: 1fr; gap: 6px; } .arrow svg { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Drawn people (original SVG), recoloured per person with CSS variables -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="clip"><circle cx="32" cy="32" r="32" /></clipPath>
+  </defs>
+  <symbol id="person" viewBox="0 0 64 64">
+    <g clip-path="url(#clip)">
+      <circle cx="32" cy="32" r="32" fill="var(--bgc)" />
+      <path d="M8 66c0-14 10.7-22 24-22s24 8 24 22z" fill="var(--shirt)" />
+      <rect x="27.5" y="35" width="9" height="10" rx="4" fill="var(--skin)" />
+      <circle cx="32" cy="27" r="12" fill="var(--skin)" />
+      <path d="M19.5 26c0-9 5.6-13.5 12.5-13.5S44.5 17 44.5 26c-2.5-4-7-6.3-12.5-6.3S22 22 19.5 26z" fill="var(--hair)" />
+      <circle cx="27.5" cy="28" r="1.4" fill="#2a1d17" /><circle cx="36.5" cy="28" r="1.4" fill="#2a1d17" />
+      <path d="M28.5 32.6q3.5 2.6 7 0" stroke="#2a1d17" stroke-width="1.4" fill="none" stroke-linecap="round" />
+    </g>
+  </symbol>
+  <symbol id="worried" viewBox="0 0 64 64">
+    <g clip-path="url(#clip)">
+      <circle cx="32" cy="32" r="32" fill="var(--bgc)" />
+      <path d="M8 66c0-14 10.7-22 24-22s24 8 24 22z" fill="var(--shirt)" />
+      <rect x="27.5" y="35" width="9" height="10" rx="4" fill="var(--skin)" />
+      <circle cx="32" cy="27" r="12" fill="var(--skin)" />
+      <path d="M19.5 26c0-9 5.6-13.5 12.5-13.5S44.5 17 44.5 26c-2.5-4-7-6.3-12.5-6.3S22 22 19.5 26z" fill="var(--hair)" />
+      <path d="M25 24.5l4 1M39 24.5l-4 1" stroke="#2a1d17" stroke-width="1.3" stroke-linecap="round" />
+      <circle cx="27.5" cy="28.3" r="1.4" fill="#2a1d17" /><circle cx="36.5" cy="28.3" r="1.4" fill="#2a1d17" />
+      <path d="M29 34q3-1.8 6 0" stroke="#2a1d17" stroke-width="1.4" fill="none" stroke-linecap="round" />
+    </g>
+  </symbol>
+  <symbol id="asha" viewBox="0 0 64 64">
+    <g clip-path="url(#clip)">
+      <circle cx="32" cy="32" r="32" fill="var(--bgc)" />
+      <path d="M17 34c-2-14 4-22 15-22s17 8 15 22c-1 5-2 9-1 13H18c1-4 0-8-1-13z" fill="var(--hair)" />
+      <path d="M8 66c0-14 10.7-22 24-22s24 8 24 22z" fill="var(--shirt)" />
+      <rect x="27.5" y="35" width="9" height="10" rx="4" fill="var(--skin)" />
+      <circle cx="32" cy="27" r="12" fill="var(--skin)" />
+      <path d="M20 25c1-8 6-11.5 12-11.5S43 17 44 25c-4-2-9-5-12-9-3 4-8 7-12 9z" fill="var(--hair)" />
+      <circle cx="27.5" cy="28" r="1.4" fill="#2a1d17" /><circle cx="36.5" cy="28" r="1.4" fill="#2a1d17" />
+      <path d="M28.5 32.4q3.5 2.8 7 0" stroke="#2a1d17" stroke-width="1.4" fill="none" stroke-linecap="round" />
+      <path d="M18.5 28a13.5 13.5 0 0 1 27 0" stroke="#17233a" stroke-width="2.4" fill="none" />
+      <rect x="16" y="26" width="5" height="8" rx="2.5" fill="#17233a" /><rect x="43" y="26" width="5" height="8" rx="2.5" fill="#17233a" />
+      <path d="M45.5 33c0 4-3 6-8 6.5" stroke="#17233a" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      <circle cx="36.5" cy="39.5" r="2" fill="#df1f2d" />
+    </g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <nav><div class="logo">Care<span>Call</span></div><a href="http://localhost:5173/support">Try the demo →</a></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Bought a new phone?<br />Got a small doubt?<br />We'll call you.</h1>
+      <p>CareCall is customer care for people who just bought a mobile phone. Tell us what's bothering you in a line, and Asha, our care assistant, calls you back to listen, explain and help.</p>
+      <a class="btn" href="http://localhost:5173/support">Request a callback</a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="ring"><svg class="av pa"><use href="#asha" /></svg></div>
+        <b>Asha</b><small>CareCall · calling you…</small>
+        <div class="callbtns"><i style="background:#df1f2d">✕</i><i style="background:#2e8b62">📞</i></div>
+      </div>
+      <div class="who w1 float"><svg class="av p1"><use href="#worried" /></svg><div class="say">My red phone doesn't look as red as the photo…</div></div>
+      <div class="who w2 float"><svg class="av p2"><use href="#worried" /></svg><div class="say">Is my battery draining too fast?</div></div>
+      <div class="who w3 float"><svg class="av p3"><use href="#worried" /></svg><div class="say">The brightness feels off.</div></div>
+      <div class="who w4 float"><svg class="av p4"><use href="#worried" /></svg><div class="say">Did I get one feature less?</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No waiting on hold. No menus to press through.</p>
+    <div class="flow">
+      <div class="panel">
+        <div class="pic">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="body"><div class="field">+91 98XXX XXXXX</div><div class="field big">My red phone doesn't look as red as the photo</div><div class="send">Call me now</div></div>
+          </div>
+        </div>
+        <span class="num">1</span><b>Tell us</b><p>Write your worry in one or two lines on the website, with your mobile number.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 44 20"><path d="M2 10h34" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" /><path d="M32 3l9 7-9 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+      <div class="panel">
+        <div class="pic"><span class="tag">within seconds</span>
+          <div class="duo"><svg class="av pa"><use href="#asha" /></svg><span class="waves">)))</span><svg class="av p1"><use href="#worried" /></svg></div>
+        </div>
+        <span class="num">2</span><b>Asha calls you</b><p>Our care assistant calls you back, in Hindi, Hinglish or English, already knowing your worry.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 44 20"><path d="M2 10h34" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" /><path d="M32 3l9 7-9 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+      <div class="panel">
+        <div class="pic"><div class="happy"><svg class="av p1"><use href="#person" /></svg><span class="check">✓</span></div></div>
+        <span class="num">3</span><b>Feel sure</b><p>She listens, explains what's normal, and raises a service request if something is really wrong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The doubts we help with</h2>
+    <p class="sub">Most worries after buying a phone aren't faults. They're doubts, and that's completely normal.</p>
+    <div class="doubts">
+      <div class="doubt"><svg class="av p1"><use href="#worried" /></svg><div class="doubt-body">
+        <div class="bubble">"My red phone doesn't look as red as the photo."</div>
+        <div class="reply"><svg class="av pa"><use href="#asha" /></svg><span>Photos are edited and shop lights are bright. At home the colour looks a little deeper, and that's normal.</span></div></div></div>
+      <div class="doubt"><svg class="av p2"><use href="#worried" /></svg><div class="doubt-body">
+        <div class="bubble">"I feel the battery drains too fast."</div>
+        <div class="reply"><svg class="av pa"><use href="#asha" /></svg><span>A new phone works hard in the first few days, setting up and syncing. It settles down.</span></div></div></div>
+      <div class="doubt"><svg class="av p3"><use href="#worried" /></svg><div class="doubt-body">
+        <div class="bubble">"The brightness doesn't feel right."</div>
+        <div class="reply"><svg class="av pa"><use href="#asha" /></svg><span>Auto-brightness is still learning how you use it. Let's check the setting together.</span></div></div></div>
+      <div class="doubt"><svg class="av p4"><use href="#worried" /></svg><div class="doubt-body">
+        <div class="bubble">"I think I got one feature less."</div>
+        <div class="reply"><svg class="av pa"><use href="#asha" /></svg><span>Some features sit deep in settings or depend on the model. I'll check it with you.</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Doubts first, real problems never ignored</h2>
+    <p class="sub">We focus on giving you confidence, and we still take genuine issues seriously.</p>
+    <div class="compare">
+      <div class="box main">
+        <div class="box-head"><small>Most calls</small><span class="icon">💬</span></div>
+        <h3>Doubts</h3>
+        <ul><li>We listen patiently, with no rush</li><li>We explain with real product facts</li><li>We help you check settings on the call</li><li>You hang up feeling sure about your phone</li></ul>
+      </div>
+      <div class="box">
+        <div class="box-head"><small>Some calls</small><span class="icon">🛠️</span></div>
+        <h3>Real problems</h3>
+        <ul><li>A defect, or a phone that won't charge or turn on</li><li>We raise a service request and give you a case ID</li><li>Safety issues like a swollen battery get top priority</li><li>Your order details stay private until you're verified</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <div class="crowd" aria-hidden="true">
+      <svg class="av p1"><use href="#person" /></svg><svg class="av p2"><use href="#person" /></svg>
+      <svg class="av pa"><use href="#asha" /></svg>
+      <svg class="av p3"><use href="#person" /></svg><svg class="av p4"><use href="#person" /></svg>
+    </div>
+    <blockquote>"Don't worry, it's totally okay. I'm always here for you."</blockquote>
+    <p>That's how every CareCall conversation should feel: part care agent, part good friend.</p>
+    <p style="margin-top:26px"><a class="btn" href="http://localhost:5173/support">Request a callback</a></p>
+  </div>
+</section>
+
+<footer>CareCall is a hackathon concept built on Bolna Voice AI. Demo customers and orders are synthetic.</footer>
+</body>
+</html>
