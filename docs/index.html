@@ -96,6 +96,13 @@
   .box-head { display: flex; justify-content: space-between; align-items: center; }
   .box-head .icon { font-size: 30px; }
 
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 6px 24px rgba(11,63,148,.08); display: flex; flex-direction: column; }
+  .stat b { font-size: 38px; line-height: 1.1; color: var(--r); } .stat p { margin: 8px 0 12px; color: #33425c; flex: 1; }
+  .stat a { font-size: 12.5px; color: var(--mut); } .caveat { text-align: center; color: var(--mut); font-size: 13px; margin: 22px auto 0; max-width: 680px; }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
+
   /* promise */
   .promise { text-align: center; }
   .crowd { display: flex; justify-content: center; margin-bottom: 18px; }
@@ -231,6 +238,20 @@
         <div class="bubble">"I think I got one feature less."</div>
         <div class="reply"><svg class="av pa"><use href="#asha" /></svg><span>Some features sit deep in settings or depend on the model. I'll check it with you.</span></div></div></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why this matters</h2>
+    <p class="sub">Doubts are common, and how support responds to them changes how customers feel.</p>
+    <div class="stats">
+      <div class="stat"><b>7 in 10</b><p>phones returned in North America and Europe had no fault when tested.</p><a href="https://www.phonearena.com/news/3-out-of-4-returned-smartphones-have-no-problem-except-for-user-behavior_id78699" target="_blank" rel="noopener">Blancco study via PhoneArena, 2016</a></div>
+      <div class="stat"><b>3–6×</b><p>more discomfort per minute waiting on hold than waiting for a callback.</p><a href="https://www.kenan-flagler.unc.edu/news/dont-call-us/" target="_blank" rel="noopener">UNC Kenan-Flagler, bank call-centre study</a></div>
+      <div class="stat"><b>78%</b><p>of Indian online shoppers prefer platforms that offer human customer support.</p><a href="https://www.ey.com/en_in/newsroom/2024/08/78-percent-of-indian-consumers-prefer-human-customer-service-support-when-shopping-online-ey-report" target="_blank" rel="noopener">EY report, 2024</a></div>
+      <div class="stat"><b>57%</b><p>of Indians prefer using the internet in an Indian language.</p><a href="https://www.business-standard.com/india-news/use-of-indian-languages-key-for-internet-access-in-india-report-124031000395_1.html" target="_blank" rel="noopener">Business Standard, 2024</a></div>
+    </div>
+    <p class="caveat">Figures come from different studies and years, and several were published by companies that sell diagnostics or call-centre software. Treat them as indicative.</p>
   </div>
 </section>
 
