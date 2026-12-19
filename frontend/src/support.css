@@ -1,0 +1,30 @@
+.vs { min-height: 100vh; background: linear-gradient(180deg, #0a3d91 0 470px, #f4f7fc 470px); font-family: Inter, system-ui, sans-serif; color: #1b2638; }
+.vs-demo { background: #fef3c7; color: #92400e; font-size: 12px; text-align: center; padding: 6px; font-weight: 600; }
+.vs-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 6vw; color: #fff; flex-wrap: wrap; gap: 12px; }
+.vs-logo { font-size: 22px; letter-spacing: .04em; } .vs-logo b { background: #e11d2a; padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
+.vs-top nav { display: flex; gap: 20px; font-size: 14px; opacity: .9; flex-wrap: wrap; }
+.vs-top nav .on { border-bottom: 2px solid #fff; padding-bottom: 2px; font-weight: 600; }
+.vs-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 30px 6vw 60px; align-items: start; }
+.vs-hero h1 { color: #fff; font-size: 38px; line-height: 1.15; margin: 10px 0 14px; }
+.vs-hero > div:first-child p { color: #dce6f7; font-size: 16px; line-height: 1.6; max-width: 520px; }
+.vs-hero ul { list-style: none; padding: 0; margin-top: 70px; display: grid; gap: 12px; font-size: 15px; }
+.vs-hero li { background: #fff; border: 1px solid #e3e9f3; border-radius: 10px; padding: 12px 14px; max-width: 420px; }
+.vs-card { background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 20px 50px rgba(10, 61, 145, .18); }
+.vs-card h2 { margin: 0 0 16px; color: #0a3d91; }
+.vs-card label { display: block; font-size: 13px; font-weight: 600; color: #4a5a72; margin-bottom: 14px; }
+.vs-card input, .vs-card textarea { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px; border: 1px solid #d5deea; border-radius: 10px; font: inherit; font-weight: 400; color: #1b2638; }
+.vs-card textarea { resize: vertical; }
+.vs-phone { display: flex; align-items: stretch; margin-top: 6px; } .vs-phone span { background: #eef3fb; border: 1px solid #d5deea; border-right: 0; border-radius: 10px 0 0 10px; padding: 11px 12px; color: #0a3d91; }
+.vs-phone input { margin-top: 0; border-radius: 0 10px 10px 0; }
+.vs-consent { display: flex !important; gap: 8px; align-items: flex-start; font-weight: 400 !important; }
+.vs-consent input { width: auto; margin-top: 2px; }
+.vs-card button { width: 100%; background: #e11d2a; color: #fff; border: 0; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.vs-card button:disabled { opacity: .45; cursor: default; }
+.vs-err { color: #991b1b; background: #fee2e2; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.vs-status { text-align: center; padding: 10px 0; }
+.vs-ring { font-size: 46px; width: 96px; height: 96px; line-height: 96px; margin: 0 auto 10px; border-radius: 50%; background: #eef3fb; animation: ring 1.4s infinite; }
+.vs-ring.off { animation: none; }
+@keyframes ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(21, 101, 216, .45); } 70% { box-shadow: 0 0 0 22px rgba(21, 101, 216, 0); } }
+.vs-step { font-size: 17px; font-weight: 600; color: #0a3d91; } .vs-hint { color: #6b7a90; font-size: 14px; }
+.vs-status button { margin-top: 10px; }
+@media (max-width: 860px) { .vs-hero { grid-template-columns: 1fr; } .vs-hero ul { margin-top: 20px; } .vs { background: linear-gradient(180deg, #0a3d91 0 300px, #f4f7fc 300px); } }

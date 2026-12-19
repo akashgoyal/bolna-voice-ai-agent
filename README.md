@@ -40,6 +40,9 @@ After changing `DEMO_CALLER_NUMBER`, delete `backend/carecall.db` so the seed ru
 
 If you connected the Bolna MCP in Claude Desktop, you can instead ask Claude to create or update the agent from these files.
 
+## Website callback demo
+Open http://localhost:5173/support: a demo Vijay Sales-style Customer Care page (clearly labelled as a hackathon demo). The customer types the issue in a line or two plus a mobile number and submits. The backend (`POST /support/request`) asks Bolna to call them, passing `callback_name`, `callback_phone` and `callback_issue` so Asha opens with "you wrote on our website that…". Follow the call on the dashboard's **Live Call** tab. Calls are limited to one per number every 2 minutes and `MAX_CALLS_PER_DAY` (default 30), because each call uses Bolna balance.
+
 ## Demo script
 Call the Bolna number from `DEMO_CALLER_NUMBER`. To verify, give your registered number and order last-4 `0425` (Galaxy S24).
 1. **Product help**: "Mera phone slow charge ho raha hai, fast charging kaise on karu?" The agent verifies you, searches the KB for Galaxy S24, and answers with the 25W / Fast charging steps.

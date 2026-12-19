@@ -259,26 +259,57 @@ def bolna(method, path, body=None):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read() or b"{}")
 
+RECENT = []  # (time, phone) of calls placed, for a simple abuse limit on the public tunnel
+
+def place_call(phone: str, user_data: dict, note: str):
+    if not (BOLNA_API_KEY and BOLNA_AGENT_ID):
+        raise HTTPException(400, "Set BOLNA_API_KEY and BOLNA_AGENT_ID in .env and restart the backend.")
+    d = digits(phone)
+    if len(d) != 10 or d[0] not in "6789": raise HTTPException(400, "Enter a valid 10-digit Indian mobile number.")
+    t = datetime.now(timezone.utc)
+    RECENT[:] = [(at, n) for at, n in RECENT if t - at < timedelta(days=1)]
+    if any(n == d and t - at < timedelta(minutes=2) for at, n in RECENT):
+        raise HTTPException(429, "We are already calling this number. Please wait 2 minutes before trying again.")
+    if len(RECENT) >= int(os.getenv("MAX_CALLS_PER_DAY", "30")):
+        raise HTTPException(429, "Daily demo call limit reached.")
+    try:
+        res = bolna("POST", "/call", {"agent_id": BOLNA_AGENT_ID, "recipient_phone_number": "+91" + d, "user_data": user_data})
+    except urllib.error.HTTPError as e:
+        raise HTTPException(502, f"Bolna refused the call: {e.read().decode()[:300]}")
+    cid = res.get("execution_id") or res.get("id")
+    if not cid: raise HTTPException(502, f"Unexpected Bolna response: {res}")
+    RECENT.append((t, d))
+    ACTIVE.update(id=cid, phone=d, at=t)
+    with db() as c:
+        c.execute("INSERT OR IGNORE INTO calls(id,source,caller,started_at,status) VALUES(?, 'bolna', ?, ?, 'queued')", (cid, d, now()))
+        log(c, "status", note, cid)
+    return cid
+
 class StartIn(BaseModel):
     phone: str
 
 @app.post("/calls/start")
 def start_call(b: StartIn):
     """Ask Bolna to ring this number with the CareCall agent (a real call that uses Bolna balance)."""
-    if not (BOLNA_API_KEY and BOLNA_AGENT_ID):
-        raise HTTPException(400, "Set BOLNA_API_KEY and BOLNA_AGENT_ID in .env and restart the backend.")
-    d = digits(b.phone)
-    if len(d) != 10: raise HTTPException(400, "Enter a 10-digit Indian mobile number.")
-    try:
-        res = bolna("POST", "/call", {"agent_id": BOLNA_AGENT_ID, "recipient_phone_number": "+91" + d})
-    except urllib.error.HTTPError as e:
-        raise HTTPException(502, f"Bolna refused the call: {e.read().decode()[:300]}")
-    cid = res.get("execution_id") or res.get("id")
-    if not cid: raise HTTPException(502, f"Unexpected Bolna response: {res}")
-    ACTIVE.update(id=cid, phone=d, at=datetime.now(timezone.utc))
+    return {"call_id": place_call(b.phone, {"callback_issue": "none", "callback_name": "", "callback_phone": digits(b.phone)},
+                                  "Call placed from dashboard, ringing the customer")}
+
+class SupportIn(BaseModel):
+    phone: str
+    issue: str
+    name: str = ""
+    consent: bool = False
+
+@app.post("/support/request")
+def support_request(b: SupportIn):
+    """Customer support form: Bolna calls the customer back with the issue they typed."""
+    issue, name = " ".join(b.issue.split())[:300], " ".join(b.name.split())[:60]
+    if not b.consent: raise HTTPException(400, "Please agree to receive the call.")
+    if len(issue) < 5: raise HTTPException(400, "Please describe your issue in a line or two.")
+    cid = place_call(b.phone, {"callback_issue": issue, "callback_name": name or "customer", "callback_phone": digits(b.phone)},
+                     "Website support request received, calling the customer back")
     with db() as c:
-        c.execute("INSERT OR IGNORE INTO calls(id,source,caller,started_at,status) VALUES(?, 'bolna', ?, ?, 'queued')", (cid, d, now()))
-        log(c, "status", "Call placed from dashboard, ringing the customer", cid)
+        log(c, "request", f'Customer wrote: "{issue}"', cid)
     return {"call_id": cid}
 
 @app.get("/calls/{cid}/live")

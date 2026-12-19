@@ -76,7 +76,7 @@ function Customers() {
   </>
 }
 
-const ICON: Record<string, string> = { status: '📞', verify: '🔐', knowledge: '📘', case: '🛠️' }
+const ICON: Record<string, string> = { status: '📞', request: '📝', verify: '🔐', knowledge: '📘', case: '🛠️' }
 const ENDED = ['completed', 'call-disconnected', 'failed', 'no-answer', 'busy', 'canceled', 'error']
 
 function Transcript({ text }: { text: string }) {
