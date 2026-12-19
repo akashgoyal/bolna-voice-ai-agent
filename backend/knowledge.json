@@ -1,0 +1,34 @@
+[
+  {"model":"Samsung Galaxy S24","os":"Android 14 / One UI 6.1","topic":"charging","keywords":["charge","charging","charger","slow","fast","watt","adapter"],
+   "answer":"Galaxy S24 supports up to 25W wired Super Fast Charging with a 25W USB-C PD adapter and 15W wireless charging. Slow charging: use the original USB-C cable, a 25W PD adapter, check Settings > Battery > More battery settings > Fast charging is ON, clean the port gently with air only, and restart the phone."},
+  {"model":"Samsung Galaxy S24","os":"Android 14 / One UI 6.1","topic":"battery","keywords":["battery","drain","backup","draining","percent"],
+   "answer":"On Galaxy S24, check Settings > Battery > Background usage limits and put unused apps to sleep. Turn on Power saving if needed. Lower screen refresh rate under Display > Motion smoothness > Standard. Battery may drain more in the first 2-3 days after setup while apps sync."},
+  {"model":"Samsung Galaxy S24","os":"Android 14 / One UI 6.1","topic":"setup","keywords":["setup","transfer","data","old","switch","copy"],
+   "answer":"Use Samsung Smart Switch on Galaxy S24: Settings > Accounts and backup > Bring data from old device. Connect by cable or wirelessly and follow the on-screen steps. Keep both phones charged above 50%."},
+  {"model":"Samsung Galaxy S24","os":"Android 14 / One UI 6.1","topic":"connectivity","keywords":["network","signal","5g","sim","wifi","internet","bluetooth"],
+   "answer":"On Galaxy S24, for network issues: toggle Airplane mode, check Settings > Connections > Mobile networks > Network mode includes 5G, and try Settings > General management > Reset > Reset network settings (saved Wi-Fi passwords will be removed)."},
+
+  {"model":"Apple iPhone 15","os":"iOS 17","topic":"charging","keywords":["charge","charging","charger","slow","fast","usb","cable","adapter"],
+   "answer":"iPhone 15 uses a USB-C port. For fast charging use a USB-C Power Delivery adapter of 20W or more. It also supports MagSafe and Qi2 wireless charging. If charging is slow, check Settings > Battery > Battery Health & Charging; Optimised Battery Charging may pause charging at 80% temporarily. Try another certified cable and restart the phone."},
+  {"model":"Apple iPhone 15","os":"iOS 17","topic":"battery","keywords":["battery","drain","backup","draining","health"],
+   "answer":"On iPhone 15, check Settings > Battery to see which apps use the most battery. Turn on Low Power Mode, reduce Background App Refresh under Settings > General, and keep iOS updated. Battery health is shown in Settings > Battery > Battery Health & Charging."},
+  {"model":"Apple iPhone 15","os":"iOS 17","topic":"setup","keywords":["setup","transfer","data","android","old","switch","copy"],
+   "answer":"For iPhone 15 setup, use Quick Start by holding your old iPhone near it. From Android, install the Move to iOS app on the old phone and choose Move Data from Android during iPhone setup."},
+  {"model":"Apple iPhone 15","os":"iOS 17","topic":"connectivity","keywords":["network","signal","5g","sim","esim","wifi","internet","bluetooth"],
+   "answer":"On iPhone 15, toggle Airplane mode, check Settings > Mobile Data > Mobile Data Options > Voice & Data for 5G, and if needed use Settings > General > Transfer or Reset iPhone > Reset > Reset Network Settings."},
+
+  {"model":"Redmi Note 13 Pro 5G","os":"Android 13 / MIUI 14","topic":"charging","keywords":["charge","charging","charger","slow","fast","turbo","watt"],
+   "answer":"Redmi Note 13 Pro 5G supports 67W turbo charging with the in-box 67W adapter and cable. If charging is slow, use only the in-box adapter and cable, remove thick cases, avoid using heavy apps while charging, and restart the phone."},
+  {"model":"Redmi Note 13 Pro 5G","os":"Android 13 / MIUI 14","topic":"performance","keywords":["slow","lag","hang","heating","performance","storage","ram"],
+   "answer":"On Redmi Note 13 Pro 5G, free up storage to keep at least 10% free, clear background apps, update via Settings > About phone > MIUI version, and uninstall unused apps. Mild warmth during gaming or charging is normal."},
+  {"model":"Redmi Note 13 Pro 5G","os":"Android 13 / MIUI 14","topic":"battery","keywords":["battery","drain","backup","draining"],
+   "answer":"On Redmi Note 13 Pro 5G, open Settings > Battery, enable Battery saver, and set unused apps to restricted background activity under App battery saver."},
+
+  {"model":"OnePlus 12R","os":"Android 14 / OxygenOS 14","topic":"charging","keywords":["charge","charging","charger","slow","fast","supervooc","watt"],
+   "answer":"OnePlus 12R in India supports 100W SUPERVOOC charging only with the original OnePlus adapter and cable. Other chargers will charge more slowly. Check Settings > Battery > Optimised charging, which may hold charge at 80% overnight."},
+  {"model":"OnePlus 12R","os":"Android 14 / OxygenOS 14","topic":"setup","keywords":["setup","transfer","data","old","switch","clone"],
+   "answer":"Use the Clone Phone app on OnePlus 12R to transfer data from your old phone over Wi-Fi. Install Clone Phone on both phones and follow the steps."},
+
+  {"model":"all","os":"all","topic":"safety","keywords":["swollen","swelling","smoke","burning","fire","spark","hot","overheating","bulge"],
+   "answer":"SAFETY: Stop using and charging the phone immediately. Unplug it, keep it away from flammable things, do not press, puncture or open it, and do not try to repair it. A priority service case must be created."}
+]
