@@ -25,7 +25,7 @@ After changing `DEMO_CALLER_NUMBER`, delete `backend/carecall.db` so the seed ru
 
 ## Live Bolna setup (created via the Bolna MCP)
 - Agent **Vijay Sales CareCall**, id `a2ddb115-0119-43f3-89c2-d04b0a1ca351`: gpt-4.1-mini, Sarvam saaras:v4 (hi) transcriber, Sarvam bulbul:v4-flash voice "Aparna", 3 custom functions, webhook set, post-call extractions `phone_model`, `issue_category`, `call_outcome`.
-- Knowledge base (URL `/kb`) rag_id `b6ac1329-6e42-4458-a56f-df8d46e1b8c6`. Attach it in the dashboard: Agent > LLM > Knowledge base.
+- Knowledge base (URL `/kb`) rag_id `1c48a8e4-fa6f-44b6-a316-232bd37b44c8`. Attach it in the dashboard: Agent > LLM > Knowledge base.
 - Tool and webhook token auth is **off** for the demo (synthetic data only). To enable it, set `TOOL_TOKEN` / `WEBHOOK_TOKEN` in `.env`, then add `Bearer <TOOL_TOKEN>` as each function's API token and `?token=<WEBHOOK_TOKEN>` to the webhook URL in Bolna.
 - The quick-tunnel URL changes every time cloudflared restarts. When it does, update the 3 function URLs, the webhook and the KB source in Bolna (or ask Claude to do it with the Bolna MCP).
 - No phone number yet: buy or assign one under *Phone numbers* and select this agent for inbound calls.
