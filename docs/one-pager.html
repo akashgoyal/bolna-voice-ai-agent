@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CareCall · AI voice care for new phone owners</title>
+<style>
+  :root { --b: #0b3f94; --b2: #1667d9; --r: #df1f2d; --bg: #f3f6fb; --line: #e2e8f2; --mut: #5f6f87; --ink: #15213a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  header { background: linear-gradient(125deg, #0b3f94, #1561d0); color: #fff; padding: 56px 0 64px; }
+  .tag { display: inline-block; background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 600; }
+  h1 { font-size: 46px; line-height: 1.08; margin: 16px 0 14px; letter-spacing: -.01em; }
+  header p { font-size: 18px; color: #d8e4fa; max-width: 680px; margin: 0; }
+  .quote { margin-top: 28px; display: inline-block; background: #fff; color: var(--b); border-radius: 16px 16px 16px 4px; padding: 12px 18px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  section { padding: 44px 0 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--r); margin: 0 0 6px; }
+  h3 { font-size: 28px; margin: 0 0 18px; color: var(--b); line-height: 1.2; }
+  .grid { display: grid; gap: 16px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g2 { grid-template-columns: 1fr 1fr; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .card b { display: block; margin-bottom: 4px; font-size: 16px; }
+  .card p { margin: 0; color: var(--mut); font-size: 14.5px; }
+  .fear { border-top: 4px solid var(--r); } .fear .q { font-style: italic; color: var(--ink); font-size: 15px; margin-bottom: 8px; display: block; }
+  .pain li { margin-bottom: 8px; } .pain { margin: 0; padding-left: 20px; color: #33425c; }
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 160px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; }
+  .step .n { width: 28px; height: 28px; border-radius: 50%; background: var(--b); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px; margin-bottom: 8px; }
+  .step b { display: block; } .step p { margin: 4px 0 0; color: var(--mut); font-size: 14px; }
+  .arrow { align-self: center; color: var(--b2); font-size: 22px; font-weight: 700; }
+  .diff .card { border-left: 4px solid var(--b2); }
+  .chat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+  .bubble { max-width: 86%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; }
+  .bubble small { display: block; font-size: 10.5px; font-weight: 700; opacity: .65; margin-bottom: 2px; }
+  .u { align-self: flex-end; background: var(--b2); color: #fff; border-bottom-right-radius: 4px; }
+  .a { align-self: flex-start; background: #eef3fb; border-bottom-left-radius: 4px; }
+  .note { font-size: 12.5px; color: var(--mut); margin-top: 8px; }
+  .metric b { font-size: 15px; color: var(--b); }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; color: #33425c; }
+  .chip i { font-style: normal; color: var(--mut); font-weight: 400; }
+  .cta { margin: 44px 0 0; background: var(--b); color: #fff; border-radius: 20px; padding: 30px 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+  .cta h3 { color: #fff; margin: 0 0 8px; } .cta p { margin: 0; color: #d8e4fa; }
+  .cta ol { margin: 0; padding-left: 20px; color: #fff; font-size: 14.5px; } .cta li { margin-bottom: 6px; }
+  footer { color: var(--mut); font-size: 12.5px; text-align: center; padding: 30px 0 40px; }
+  @media (max-width: 860px) { .g4, .g3, .g2, .cta { grid-template-columns: 1fr; } h1 { font-size: 34px; } .arrow { display: none; } }
+  @media print { body { background: #fff; } header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Hackathon concept · built on Bolna Voice AI</span>
+    <h1>CareCall: an AI voice care assistant<br />for people who just bought a phone</h1>
+    <p>Asha listens in Hindi, Hinglish or English, calms the small worries that come with a new phone using real product facts, and turns genuine problems into tracked service requests, in seconds and at any hour.</p>
+    <div class="quote">"चिंता मत कीजिए, यह बिल्कुल ठीक है। मैं हमेशा आपके लिए यहाँ हूँ।"</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>The problem</h2>
+    <h3>Most "my new phone has a problem" calls aren't defects. They're doubts.</h3>
+    <div class="grid g4">
+      <div class="card fear"><span class="q">"My red phone doesn't look as red as the photo."</span><p>Ad photos are edited and store lighting is bright, so colour looks different at home.</p></div>
+      <div class="card fear"><span class="q">"The battery seems to drain so fast."</span><p>New phones work hard in the first week restoring backups and syncing photos.</p></div>
+      <div class="card fear"><span class="q">"The brightness doesn't feel right."</span><p>Auto-brightness is still learning, and eye-comfort modes change how the screen looks.</p></div>
+      <div class="card fear"><span class="q">"I got one feature less than advertised."</span><p>Features differ by variant and software version, and some sit deep in settings.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid g2">
+      <div>
+        <h2>Why it hurts</h2>
+        <h3>Doubts left alone become returns, bad reviews and lost trust</h3>
+        <ul class="pain">
+          <li><b>The customer worries alone.</b> They wait on hold, give up, or assume they got a bad piece.</li>
+          <li><b>Support lines fill with calls that only need a kind explanation,</b> and real problems wait in the same queue.</li>
+          <li><b>Safety issues get buried.</b> A swollen battery deserves priority, not a ticket number.</li>
+          <li><b>Language and tone matter.</b> Many customers are most at ease in Hindi or Hinglish, and some call frustrated or say everything in one breath.</li>
+          <li><b>Unneeded service requests and returns</b> cost the retailer and still leave the customer unsure.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Our answer</h2>
+        <h3>A patient voice that listens first, explains with facts, and escalates only what's real</h3>
+        <div class="chat">
+          <div class="bubble a"><small>ASHA</small>Akash जी, आपने website पर बताया था कि आपके phone का red colour photo जैसा नहीं लग रहा। थोड़ा और बताएँगे?</div>
+          <div class="bubble u"><small>CUSTOMER</small>Haan, haath mein thoda dull lagta hai… laga galat piece aa gaya.</div>
+          <div class="bubble a"><small>ASHA</small>ऐसा लगना बिल्कुल normal है। Photos edited होती हैं और indoor light में back panel गहरा दिखता है। क्या हम screen mode Vivid करके देखें? मैं line पर हूँ।</div>
+          <div class="bubble u"><small>CUSTOMER</small>Haan, ab better lag raha hai. Thank you!</div>
+        </div>
+        <p class="note">Illustrative exchange based on the agent's prompt and knowledge base.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <h3>From a one-line message to a helpful call in seconds</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><b>Customer reaches out</b><p>Types the worry in 1–2 lines on the support page, or calls in.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">2</div><b>Asha calls back</b><p>Bolna places the call with the issue already in context, in Hinglish.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">3</div><b>Verify, then help</b><p>Registered number plus order last-4 before any purchase detail is shared.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">4</div><b>Facts, not guesses</b><p>Answers come from an approved, model-specific knowledge base.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">5</div><b>Resolve or escalate</b><p>Reassure, or create a service case and read out the case ID. Live on the dashboard.</p></div>
+    </div>
+  </section>
+
+  <section class="diff">
+    <h2>What makes it different</h2>
+    <h3>Designed for reassurance, not just ticket deflection</h3>
+    <div class="grid g3">
+      <div class="card"><b>Listens like a friend</b><p>Lets the caller finish, sums up what they said, and handles polite, angry or rambling callers calmly.</p></div>
+      <div class="card"><b>Never in a hurry</b><p>One step at a time, waits while the customer checks a setting, and closes only when they're satisfied.</p></div>
+      <div class="card"><b>Confidence, backed by facts</b><p>"It's normal to feel this way" comes with the real reason, never invented specs or promises.</p></div>
+      <div class="card"><b>Safety first</b><p>Swollen battery, smoke or burning smell: immediate safety steps, then a critical case.</p></div>
+      <div class="card"><b>Privacy by design</b><p>Nothing about an order is shared until the caller is verified. Numbers are masked on the dashboard.</p></div>
+      <div class="card"><b>Honest escalation</b><p>A case is confirmed only after the system returns an ID, and never presented as a booked technician visit.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid g2">
+      <div>
+        <h2>Expected impact</h2>
+        <h3>What we'd measure in a pilot</h3>
+        <div class="grid">
+          <div class="card metric"><b>Reassured on the first call</b><p>Share of calls resolved without a service request.</p></div>
+          <div class="card metric"><b>Time to first response</b><p>Seconds from request to a live conversation, any hour.</p></div>
+          <div class="card metric"><b>Avoidable service requests and returns</b><p>Requests that turn out to be "no fault found".</p></div>
+          <div class="card metric"><b>Safety cases fast-tracked</b><p>Critical issues flagged and escalated within the call.</p></div>
+        </div>
+        <p class="note">These are the metrics we'd track in a pilot, not results from one.</p>
+      </div>
+      <div>
+        <h2>Built with</h2>
+        <h3>Lean by design: Bolna does the heavy lifting</h3>
+        <div class="stack">
+          <span class="chip">Bolna <i>voice agent, telephony, knowledge base, call extraction</i></span>
+          <span class="chip">Sarvam <i>Hindi speech-to-text and voice</i></span>
+          <span class="chip">GPT-4.1 mini <i>conversation</i></span>
+          <span class="chip">FastAPI + SQLite <i>3 agent tools, webhook</i></span>
+          <span class="chip">React + TypeScript <i>support page and live dashboard</i></span>
+        </div>
+        <div class="card" style="margin-top:16px"><b>Live operations dashboard</b><p>Calls, outcomes, service cases and a live feed of what the agent is doing during each call, with real and demo records clearly separated.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div><h3>See it in action</h3><p>Two demo calls show the full loop: a worried customer leaves reassured, and a safety issue becomes a critical case on the dashboard within seconds.</p></div>
+    <ol><li>"My red phone doesn't look as red as the photo" → listen, explain, reassure</li><li>"The battery has swollen" → safety steps, case ID, live on the dashboard</li></ol>
+  </div>
+
+</main>
+
+<footer>CareCall is a hackathon concept for retail phone support. All customers, orders and prices in the demo are synthetic.</footer>
+</body>
+</html>
